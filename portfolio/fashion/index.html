@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>paulo guilherme 82926 | Portfolio Project | Snazzy Fashion</title>
+  <meta name="description" content="Fashions you will love at prices you can afford.">
+
+  <!-- Google Fonts: Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Playfair Display", Georgia, serif;
+      color: #111827;
+      background-color: #ffffff;
+      line-height: 1.55;
+    }
+
+    /* Hero Block */
+    .hero {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+      background-color: #1c1917;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content p {
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
+      font-weight: 400;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Shared Section Layout */
+    .section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      margin: 0 auto;
+    }
+
+    .narrow {
+      max-width: 680px;
+    }
+
+    .wide {
+      max-width: 1040px;
+    }
+
+    .section-green {
+      background-color: #146c53;
+      color: #ffffff;
+    }
+
+    .section-grey {
+      background-color: #eaedf0;
+      color: #111827;
+    }
+
+    .section-white {
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    /* Deckhead */
+    .deckhead {
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .deckhead h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .deckhead p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .deckhead a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .deckhead a:hover,
+    .deckhead a:focus-visible {
+      opacity: 0.85;
+    }
+
+    /* Product Sections (all aligned on the exact same vertical line) */
+    .product-section h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .product-section p {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .product-media {
+      width: 100%;
+      margin: 1.5rem 0;
+    }
+
+    .product-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.65rem 1.65rem;
+      background-color: #0b0d0e;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: #262b2e;
+    }
+
+    /* Happy Customers */
+    .customers-section {
+      text-align: center;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    .customers-section h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .customers-subtitle {
+      font-size: 1.55rem;
+      line-height: 1.35;
+      margin-bottom: 3rem;
+    }
+
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .col-item .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 0.9rem;
+      color: #ffffff;
+    }
+
+    .col-item .icon svg {
+      display: block;
+      width: 38px;
+      height: 38px;
+      stroke: #ffffff;
+      fill: none;
+    }
+
+    .col-item h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .col-item p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .four-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .four-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Block -->
+  <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/videos/hero-still.jpg">
+      <source src="assets/videos/hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>SUPER SNAZZY</h1>
+      <p>Fashions you will love at prices<br>you can afford.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Deckhead Section -->
+    <section class="section section-green deckhead">
+      <div class="container narrow">
+        <h2>Only the best for you</h2>
+        <p>
+          Welcome to Europe's number one fashion retailer. No one rivals our collection of
+          <a href="#hats">hats</a>, <a href="#scarves">scarves</a>, <a href="#tshirts">t-shirts</a>,
+          and <a href="#footwear">footwear</a>. And we place
+          <a href="#happy-customers">customer satisfaction</a> at the heart of all we do.
+        </p>
+      </div>
+    </section>
+
+    <!-- Product 1: Hats -->
+    <section class="section section-grey product-section">
+      <div class="container narrow">
+        <h2 id="hats">Hats</h2>
+        <p>Shop our massive collection of fashion headwear, hats and caps. We are here to help you accessorise for every occasion. Add your logo or design to create your custom headwear.</p>
+        <figure class="product-media">
+          <img src="assets/img/hat.jpg" alt="Woman wearing a wide-brim hat">
+        </figure>
+        <p>Embroidered caps are a popular choice for uniforms, workwear or fashion and are an excellent way to develop a distinctive look for your brand. Personalised caps and hats are also a great way to enhance your visibility at an event.</p>
+        <a href="#footwear" class="btn">Shop the collection</a>
+      </div>
+    </section>
+
+    <!-- Product 2: Scarves -->
+    <section class="section section-white product-section">
+      <div class="container narrow">
+        <h2 id="scarves">Scarves</h2>
+        <p>Discover our beautiful range of scarves for all occasions in a wide variety of designs. Our carefully curated selection includes merino wool, cashmere blend, linen, and silk scarves.</p>
+        <figure class="product-media">
+          <img src="assets/img/scarves.jpg" alt="Woman wearing a warm winter scarf">
+        </figure>
+        <p>Whether you are looking for a printed scarf, a silk scarf or a knitted wrap for keeping warm on those cold winter nights, you will be sure to find something you love in our collection.</p>
+        <a href="#footwear" class="btn">Shop the collection</a>
+      </div>
+    </section>
+
+    <!-- Product 3: T-shirts -->
+    <section class="section section-grey product-section">
+      <div class="container narrow">
+        <h2 id="tshirts">T-shirts</h2>
+        <p>Be unique. Check out our vast collection of t-shirts ethically sourced from independent artists from around the globe. We offer the highest t-shirts on the Internet.</p>
+        <figure class="product-media">
+          <img src="assets/img/tee-shirts.jpg" alt="Black and white striped t-shirt">
+        </figure>
+        <p>Our order fulfilment team is obsessed with customer service. We have thousands of original designs across dozens of different product types – you are guaranteed to find something you love!</p>
+        <a href="#footwear" class="btn">Shop the collection</a>
+      </div>
+    </section>
+
+    <!-- Product 4: Footwear -->
+    <section class="section section-white product-section">
+      <div class="container narrow">
+        <h2 id="footwear">Footwear</h2>
+        <p>Shop our fabulous selection of women’s footwear right here. Our range includes all the latest trends and brands in shoes, boots, heels, wedges, trainers, sandals, and more. We have them all. Refresh your shoe closet with a pair from our online shoe store.</p>
+        <figure class="product-media">
+          <img src="assets/img/footwear.jpg" alt="High-top sneakers">
+        </figure>
+        <p>Whether you are after a pair of sleek sneakers, designer booties, or comfy sandals, our extensive collection of top brands will have you strutting with confidence!</p>
+        <a href="#happy-customers" class="btn">Shop the collection</a>
+      </div>
+    </section>
+
+    <!-- Happy Customers -->
+    <section class="section section-green customers-section">
+      <div class="container wide">
+        <h2 id="happy-customers">Happy Customers</h2>
+        <p class="customers-subtitle">Over half of Super Snazzy<br>customers are repeat purchasers.</p>
+
+        <div class="four-col">
+          <div class="col-item">
+            <div class="icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="14" height="11" rx="1"></rect>
+                <polygon points="15 8 19 8 22 11 22 15 15 15 15 8"></polygon>
+                <circle cx="5.5" cy="17.5" r="2.2"></circle>
+                <circle cx="18.5" cy="17.5" r="2.2"></circle>
+              </svg>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>We ship all over Europe using only the best and fastest delivery services.</p>
+          </div>
+
+          <div class="col-item">
+            <div class="icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.5 6.5a7.5 7.5 0 1 0 0 11"></path>
+                <line x1="4" y1="10" x2="14" y2="10"></line>
+                <line x1="4" y1="14" x2="14" y2="14"></line>
+              </svg>
+            </div>
+            <h3>Lowest Prices</h3>
+            <p>We shine on product quality and we will not be beaten on product prices.</p>
+          </div>
+
+          <div class="col-item">
+            <div class="icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <polyline points="8 7 3 12 8 17"></polyline>
+                <polyline points="16 7 21 12 16 17"></polyline>
+              </svg>
+            </div>
+            <h3>Easy Returns</h3>
+            <p>Our no-quibble return and refund policy is there whenever you need it.</p>
+          </div>
+
+          <div class="col-item">
+            <div class="icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2v3l3.5-3H15a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"></path>
+                <path d="M19 8h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-2v3l-3.5-3H10a1 1 0 0 1-1-1v-1"></path>
+              </svg>
+            </div>
+            <h3>We Listen</h3>
+            <p>Our staff are always ready to listen to your feedback - online and over the phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
