@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Paulo Guilherme 82926 -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -32,13 +33,13 @@
         @apply flex w-full items-center justify-between gap-8 px-8 py-4 md:px-12 xl:px-24;
     }
 
-    /* Logo: 200 x 40 pixels */
+    /* Horizontal logo: 176px wide on mobile and 240px from md */
     .site-nav-logo {
         @apply block shrink-0;
     }
 
     .site-nav-logo img {
-        @apply block h-10 w-auto;
+        @apply block h-auto w-44 rounded-lg md:w-60;
     }
 
     /* Menu button: shown below lg only. The script swaps the
@@ -473,13 +474,17 @@
 }
 
     </style>
+    <!-- Analytics and Inspectlet load only after cookie consent. IDs: site-config.js -->
+    <link rel="stylesheet" href="../assets/css/privacy.css">
+    <script defer src="../assets/js/site-config.js"></script>
+    <script defer src="../assets/js/privacy.js"></script>
 </head>
 
 <body>
 
     <nav class="site-nav bg-slate-900" aria-label="Main">
     <div class="site-nav-bar">
-        <a class='site-nav-logo' href='../index.html'><img src="../assets/img/1342289e-490c-468d-9375-be21498ddd19.png" alt="Paulo Guilherme"></a>
+        <a class='site-nav-logo' href='../index.html'><img src="../assets/img/logo-paulo-guilherme.png" alt="Paulo Guilherme — Web Developer" width="2172" height="724"></a>
         <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
             <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
@@ -513,7 +518,7 @@
     <div class="four-col-grid">
 
         <article class="four-col-card">
-            <div class="four-col-image"><img src="assets/img/book-1.png" alt="placeholder image" loading="lazy" decoding="async" width="300" height="372"></div>
+            <div class="four-col-image"><img src="assets/img/book-1.png" alt="The Principles of Beautiful Web Design book cover" loading="lazy" decoding="async" width="300" height="372"></div>
             <div class="four-col-card-body">
                 <h3 class="text-white italic">The Principles of Beautiful Web Design</h3>
                 <p class="text-white">Jason Beaird &amp; Alex Walker</p>
